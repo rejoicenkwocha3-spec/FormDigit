@@ -79,6 +79,13 @@ export default function Home() {
       <div className="container-x"><ScenarioCarousel /></div>
     </section>
 
+    {/* 6a. Benefits */}
+    <section className="bg-black py-28"><div className="container-x">
+      <h2 className="h-section max-w-5xl">Transform manual, siloed processes into <span className="grad-text">automation at scale.</span></h2>
+      <div className="mt-16 grid border-t border-[#2b2b2f] md:grid-cols-3">
+        {[['Faster path to decision and action', 'Data arrives structured and checked, so the next step in your process can start immediately.'], ['Fewer errors, fewer reworks', 'Rules catch wrong totals and malformed values before they reach downstream systems.'], ['Visible, measurable results', 'Automation rate, review load and usage come from your own processing data.']].map(([t, d], i) => (
+          <div key={t} className="border-b border-[#2b2b2f] p-10 md:border-b-0 md:border-r md:last:border-r-0"><p className="font-mono text-sky">[0{i + 1}]</p><h3 className="h-card mt-6">{t}</h3><p className="mt-4 text-lg leading-relaxed text-[#b4b8c0]">{d}</p></div>))}</div></div></section>
+
     {/* 6. Industries */}
     <section className="bg-black py-28">
       <div className="container-x">
@@ -88,7 +95,7 @@ export default function Home() {
         </div>
         <Brackets className="mt-20 px-12 py-14 md:px-20">
           <div className="grid gap-x-16 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-            {SOLUTIONS.map((s) => (
+            {SOLUTIONS.slice(0, 9).map((s) => (
               <Link key={s.slug} href={`/solutions/${s.slug}`} className="group block border-b border-[#2b2b2f] pb-6">
                 <p className="text-2xl font-medium group-hover:text-sky">{s.title}</p>
                 <p className="mt-3 text-[17px] leading-snug text-[#a6abb3]">{s.summary}</p>
@@ -137,6 +144,9 @@ export default function Home() {
     {/* 10. FAQ */}
     <section className="bg-black py-24"><div className="container-x grid gap-14 lg:grid-cols-[0.6fr_1fr]">
       <h2 className="h-section">Questions, answered</h2><Faq items={FAQ} /></div></section>
+
+    {/* 10b. Resources carousel */}
+    <section className="bg-black pb-24"><div className="container-x"><div className="mb-10 flex items-end justify-between"><h2 className="h-section !text-4xl md:!text-5xl">Learn more</h2><Link href="/resources" className="text-xl text-sky">All resources →</Link></div></div><Carousel slides={slides.slice(0, 3)} /></section>
 
     {/* 11. Get started */}
     <section className="noise-navy py-28" id="get-started">

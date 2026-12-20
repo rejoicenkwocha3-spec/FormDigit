@@ -43,3 +43,8 @@ npm run dev
 - Stripe Payment Links do not manage cancellations or renewals inside the app; use the Stripe customer portal for that.
 - No SSO, team/organisation sharing, or third-party integrations (export is JSON/CSV only).
 - Test Stripe links (`buy.stripe.com/test_…`) are in use; swap in live links before launch.
+
+## Reference audit (what was matched)
+Audited from the live reference: homepage section order (hero → analyst quote → ratings grid → solution animation → feature rows → benefits → customers → resources carousel → "Get started" form), nav groups (Platform / Solutions / Resources / Company), footer columns, inner-page template (hero → feature rows → pipeline → accordion → document types → related resources → FAQ → form), the industry page inventory (9 industries) and company pages (about, careers, AI ethics, newsroom, contact, security, subprocessors, privacy, terms).
+Deliberately **not** reproduced, because they would be false for a new product: analyst awards, customer logos, testimonials, leadership/investor bios, "See how we do it" demo/video and demo library. Per the brief, the header carries **Get started** and **Sign in**.
+Not reproducible: the reference's proprietary fonts/artwork (Instrument Sans + original CSS/SVG art used instead) and the authenticated application UI.

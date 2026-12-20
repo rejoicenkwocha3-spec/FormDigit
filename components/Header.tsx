@@ -8,7 +8,7 @@ const MENUS = [
   { label: 'Platform', base: '/platform', items: PLATFORM, lead: 'One pipeline from paper to trusted data.' },
   { label: 'Solutions', base: '/solutions', items: SOLUTIONS, lead: 'Built around the documents your team handles.' },
   { label: 'Resources', base: '/resources', items: RESOURCES, lead: 'Guides, ideas and help when you need it.' },
-  { label: 'Company', base: '/company', items: COMPANY.filter((c) => c.slug !== 'legal'), lead: 'Who we are and how to reach us.' },
+  { label: 'Company', base: '/company', items: COMPANY.filter((c) => !['privacy-policy', 'terms-of-use', 'subprocessors'].includes(c.slug)), lead: 'Who we are and how to reach us.' },
 ];
 
 export default function Header({ signedIn = false }: { signedIn?: boolean }) {
@@ -44,7 +44,7 @@ export default function Header({ signedIn = false }: { signedIn?: boolean }) {
             <div key={m.label} className="container-x grid grid-cols-[320px_1fr] gap-12 py-10">
               <div><p className="eyebrow text-sky">[ {m.label} ]</p><p className="mt-4 text-3xl font-medium leading-tight tracking-tight">{m.lead}</p>
                 <Link href={m.base} onClick={() => setOpen(null)} className="mt-6 inline-block text-sky underline-offset-4 hover:underline">View all →</Link></div>
-              <div className="grid grid-cols-3 gap-x-8 gap-y-6">
+              <div className="grid grid-cols-3 gap-x-8 gap-y-5">
                 {m.items.map((i) => (
                   <Link key={i.slug} href={`${m.base}/${i.slug}`} onClick={() => setOpen(null)} className="group border-t border-[#2a2a2e] pt-4">
                     <span className="eyebrow text-[#8a8f98]">{i.kicker}</span>

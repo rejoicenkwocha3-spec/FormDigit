@@ -4,7 +4,7 @@ import { useState } from 'react';
 const S = [
   { logo: 'Accounts payable', q: 'Invoices arrive as PDFs, photos and scans. FormDigit reads each one, checks that the lines add up to the total, and queues only the mismatches for a person.', who: 'Example workflow', role: 'Finance operations', href: '/solutions/accounts-payable' },
   { logo: 'Insurance', q: 'Claim packets mix typed letters and handwritten forms. Every document is classified, read and held to one schema before an adjuster opens the file.', who: 'Example workflow', role: 'Claims intake', href: '/solutions/insurance' },
-  { logo: 'Public sector', q: 'A backlog of paper applications becomes structured case data, with caseworkers approving the records the system cannot be sure of.', who: 'Example workflow', role: 'Citizen services', href: '/solutions/government' },
+  { logo: 'Public sector', q: 'A backlog of paper applications becomes structured case data, with caseworkers approving the records the system cannot be sure of.', who: 'Example workflow', role: 'Citizen services', href: '/solutions/public-sector' },
 ];
 export default function ScenarioCarousel() {
   const [i, setI] = useState(0); const s = S[i];
